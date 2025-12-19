@@ -1,0 +1,54 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Layout.master.cs" Inherits="Lab05.Layout" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Shop Hoa Tươi</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+        }
+
+        .nav-link.active {
+            font-weight: 600;
+        }
+
+        .product-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnableCdn="true" />
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-3">
+            <div class="container">
+                <a class="navbar-brand" href="<%= ResolveUrl("~/XemHoa.aspx") %>">Shop Hoa Tươi</a>
+                <div class="navbar-nav">
+                    <asp:HyperLink ID="lnkXemHoa" runat="server" NavigateUrl="~/XemHoa.aspx" CssClass="nav-link">Xem hoa</asp:HyperLink>
+                    <asp:HyperLink ID="lnkTraCuu" runat="server" NavigateUrl="~/TraCuu.aspx" CssClass="nav-link">Tra cứu</asp:HyperLink>
+                    <asp:HyperLink ID="lnkThemHoa" runat="server" NavigateUrl="~/ThemHoa.aspx" CssClass="nav-link">Thêm hoa</asp:HyperLink>
+                </div>
+                <div class="ms-auto d-none d-md-flex text-light small gap-3">
+         
+                </div>
+            </div>
+        </nav>
+        <div class="container mb-4">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
